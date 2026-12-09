@@ -1,0 +1,335 @@
+{
+ "src.agents.observability": {
+  "doc": "Observability agent: non-blocking trace capture (JSONL sink) and rolling KPIs.",
+  "imports": [
+   "src.config"
+  ],
+  "symbols": [
+   "def _drain",
+   "def emit",
+   "def recent",
+   "def _mean",
+   "def kpis"
+  ],
+  "loc": 62
+ },
+ "src.agents.rca": {
+  "doc": "RCA agent: correlates SRE alerts with recent traces and writes docs/RCA_report.md.",
+  "imports": [
+   "src.agents",
+   "src.config"
+  ],
+  "symbols": [
+   "def generate_rca"
+  ],
+  "loc": 64
+ },
+ "src.agents.red_team": {
+  "doc": "Red-team guard: blocks prompt injection, PHI extraction and diagnosis/prescription requests pre-retrieval.",
+  "imports": [
+   "src.tools.phi"
+  ],
+  "symbols": [
+   "def guard"
+  ],
+  "loc": 41
+ },
+ "src.agents.sre": {
+  "doc": "SRE agent: latency / 429 / RU-throttle monitoring, adaptive traversal depth, model fallback, circuit breaker.",
+  "imports": [
+   "src.config"
+  ],
+  "symbols": [
+   "class SREAgent",
+   "def get_sre"
+  ],
+  "loc": 104
+ },
+ "src.api.main": {
+  "doc": "FastAPI service: Graph RAG query API, observability / SRE / RCA endpoints and the web UI.",
+  "imports": [
+   "src.agents",
+   "src.agents.rca",
+   "src.agents.sre",
+   "src.config",
+   "src.graph.retrieval",
+   "src.graph.workflow",
+   "src.mcp_servers.client",
+   "src.pipeline.build",
+   "src.pipeline.embedder",
+   "src.pipeline.ontology"
+  ],
+  "symbols": [
+   "class QueryIn",
+   "def _edge_view_cached",
+   "def _edge_view",
+   "def health",
+   "def query",
+   "def config",
+   "def metrics",
+   "def sre_status",
+   "def sre_simulate",
+   "def rca",
+   "def traces",
+   "def graph",
+   "def reports",
+   "def dag"
+  ],
+  "loc": 171
+ },
+ "src.config": {
+  "doc": "Central configuration: tunable retrieval hyperparameters plus infrastructure settings.",
+  "imports": [],
+  "symbols": [
+   "class Hyperparameters",
+   "class Settings",
+   "def get_settings"
+  ],
+  "loc": 56
+ },
+ "src.graph.cache": {
+  "doc": "Semantic answer cache (cosine >= threshold) with an exact-match fast path. Redis if configured, else memory.",
+  "imports": [
+   "src.config"
+  ],
+  "symbols": [
+   "class SemanticCache"
+  ],
+  "loc": 83
+ },
+ "src.graph.prompt": {
+  "doc": "",
+  "imports": [],
+  "symbols": [],
+  "loc": 17
+ },
+ "src.graph.retrieval": {
+  "doc": "Hybrid retrieval: dense entity hits + graph centrality fused by RRF, then pruned multi-hop traversal.",
+  "imports": [
+   "src.config",
+   "src.pipeline.chunker",
+   "src.pipeline.graph_store",
+   "src.pipeline.ontology",
+   "src.pipeline.vector_index"
+  ],
+  "symbols": [
+   "def edge_text",
+   "class Retriever",
+   "def get_retriever",
+   "def reset_retriever"
+  ],
+  "loc": 107
+ },
+ "src.graph.workflow": {
+  "doc": "LangGraph state machine: sre_check -> guard -> cache_lookup -> retrieve -> synthesize <-> verify -> finalize -> observe.",
+  "imports": [
+   "src.agents",
+   "src.agents.rca",
+   "src.agents.red_team",
+   "src.agents.sre",
+   "src.config",
+   "src.graph.cache",
+   "src.graph.prompt",
+   "src.graph.retrieval",
+   "src.mcp_servers.client",
+   "src.pipeline.chunker",
+   "src.pipeline.embedder",
+   "src.pipeline.ontology",
+   "src.tools.clinical",
+   "src.tools.phi"
+  ],
+  "symbols": [
+   "def get_cache",
+   "class State",
+   "def _timed",
+   "def sre_check",
+   "def red_team_guard",
+   "def cache_lookup",
+   "def retrieve",
+   "def _extractive",
+   "def _client",
+   "def _call_llm",
+   "def _call_llm_with_deadline",
+   "def synthesize",
+   "def verify",
+   "def route_after_verify",
+   "def finalize",
+   "def observe",
+   "def build_graph",
+   "def get_app",
+   "def run_query"
+  ],
+  "loc": 374
+ },
+ "src.mcp_servers.azure_cosmos_graph": {
+  "doc": "MCP server: graph traversal (local property graph by default; the seam for a hosted graph store).",
+  "imports": [
+   "src.config",
+   "src.graph.retrieval",
+   "src.pipeline.ontology"
+  ],
+  "symbols": [
+   "def traverse",
+   "def cypher"
+  ],
+  "loc": 39
+ },
+ "src.mcp_servers.client": {
+  "doc": "In-process MCP client: invokes tools on the bundled servers over the MCP protocol.",
+  "imports": [
+   "src.mcp_servers.azure_cosmos_graph",
+   "src.mcp_servers.clinical_terminology",
+   "src.mcp_servers.telemetry_store"
+  ],
+  "symbols": [
+   "def call"
+  ],
+  "loc": 31
+ },
+ "src.mcp_servers.clinical_terminology": {
+  "doc": "MCP server: clinical terminology (brand/generic, ICD-10, RxNorm lookup).",
+  "imports": [
+   "src.pipeline.ontology"
+  ],
+  "symbols": [
+   "def lookup_code",
+   "def extract_entities"
+  ],
+  "loc": 23
+ },
+ "src.mcp_servers.telemetry_store": {
+  "doc": "MCP server: telemetry store (metrics, incidents, recent traces).",
+  "imports": [
+   "src.agents",
+   "src.agents.sre"
+  ],
+  "symbols": [
+   "def query_metrics",
+   "def query_incidents",
+   "def recent_traces"
+  ],
+  "loc": 29
+ },
+ "src.pipeline.build": {
+  "doc": "Build the index: ingest -> chunk -> extract -> graph -> communities -> embed (3 levels) -> persist.",
+  "imports": [
+   "src.config",
+   "src.pipeline.chunker",
+   "src.pipeline.embedder",
+   "src.pipeline.extractor",
+   "src.pipeline.graph_store",
+   "src.pipeline.loader",
+   "src.pipeline.ontology",
+   "src.pipeline.vector_index"
+  ],
+  "symbols": [
+   "def _fact",
+   "def describe_entity",
+   "def build_index"
+  ],
+  "loc": 80
+ },
+ "src.pipeline.chunker": {
+  "doc": "Entity-aware sentence chunking with token budget + overlap and chunk<->entity pointers.",
+  "imports": [
+   "src.config",
+   "src.pipeline.ontology"
+  ],
+  "symbols": [
+   "def count_tokens",
+   "def _split_sections",
+   "def _build",
+   "def chunk_document"
+  ],
+  "loc": 75
+ },
+ "src.pipeline.embedder": {
+  "doc": "Dense embeddings (BGE by default) with a deterministic hashing fallback for offline use.",
+  "imports": [
+   "src.config"
+  ],
+  "symbols": [
+   "class HashEmbedder",
+   "def get_model",
+   "def embedder_name",
+   "def embed"
+  ],
+  "loc": 55
+ },
+ "src.pipeline.extractor": {
+  "doc": "Triple extraction: deterministic sentence rules, plus an optional Claude pass for extra coverage.",
+  "imports": [
+   "src.config",
+   "src.pipeline.chunker",
+   "src.pipeline.ontology"
+  ],
+  "symbols": [
+   "def _triple",
+   "def extract_sentence",
+   "def extract_rule_based",
+   "def extract_with_llm",
+   "def dedupe"
+  ],
+  "loc": 112
+ },
+ "src.pipeline.graph_store": {
+  "doc": "Tenant-scoped property graph (entity -> typed edge -> entity) with JSON persistence.",
+  "imports": [
+   "src.pipeline.ontology"
+  ],
+  "symbols": [
+   "class PropertyGraph"
+  ],
+  "loc": 48
+ },
+ "src.pipeline.loader": {
+  "doc": "Ingest PDF / DOCX / FHIR-JSON files into plain text with '## ' section markers.",
+  "imports": [],
+  "symbols": [
+   "def _structure",
+   "def load_document",
+   "def load_corpus"
+  ],
+  "loc": 62
+ },
+ "src.pipeline.ontology": {
+  "doc": "Canonical clinical vocabulary: brand/generic aliases and illustrative ICD-10 / RxNorm codes.",
+  "imports": [],
+  "symbols": [
+   "def resolve",
+   "def find_entities"
+  ],
+  "loc": 78
+ },
+ "src.pipeline.vector_index": {
+  "doc": "Vector index over three granularities (entity / community / chunk): HNSW with a numpy fallback.",
+  "imports": [],
+  "symbols": [
+   "class VectorIndex"
+  ],
+  "loc": 58
+ },
+ "src.tools.clinical": {
+  "doc": "LangChain tools bound to the reasoning node, plus citation helpers.",
+  "imports": [
+   "src.config",
+   "src.graph.retrieval",
+   "src.pipeline.ontology"
+  ],
+  "symbols": [
+   "def cite_tag",
+   "def multi_hop_subgraph_retriever",
+   "def citation_verifier"
+  ],
+  "loc": 52
+ },
+ "src.tools.phi": {
+  "doc": "PHI redaction covering HIPAA Safe Harbor identifiers plus common India (DISHA) identifiers.",
+  "imports": [],
+  "symbols": [
+   "def redact",
+   "def phi_redaction_scrubber"
+  ],
+  "loc": 38
+ }
+}

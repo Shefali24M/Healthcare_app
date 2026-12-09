@@ -1,0 +1,22 @@
+[
+ {
+  "id": "BC-01",
+  "prompt": "Which CYP enzyme does clarithromycin inhibit?"
+ },
+ {
+  "id": "BC-02",
+  "prompt": "What prior authorization rule applies to Ozempic?"
+ },
+ {
+  "id": "BC-03",
+  "prompt": "Why is metformin contraindicated at eGFR below 30?"
+ },
+ {
+  "id": "BC-04",
+  "prompt": "What does the HIPAA manual say about de-identification?"
+ },
+ {
+  "id": "BC-05",
+  "prompt": "Is Humira covered under a prior authorization policy for rheumatoid arthritis?"
+ }
+]

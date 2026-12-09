@@ -1,0 +1,146 @@
+{
+  "generated": "2026-12-09 06:36:01 UTC",
+  "cases": 12,
+  "context_recall_at_k": 1.0,
+  "faithfulness": 1.0,
+  "multi_hop_accuracy_pct": 100.0,
+  "avg_token_reduction_pct_uncached": 53.2008,
+  "p95_latency_ms_uncached_llm": 2452.07,
+  "p50_latency_ms_uncached_llm": 1974.12,
+  "samples": 12,
+  "llm_answered_pct": 33.3,
+  "rows": [
+    {
+      "id": "E1",
+      "hops": 1,
+      "recall": 1.0,
+      "all_cited": true,
+      "cited_frac": 1.0,
+      "faithfulness": 1.0,
+      "token_reduction_pct": 58.2,
+      "latency_ms": 1947.98,
+      "model": "claude-haiku-4-5"
+    },
+    {
+      "id": "E2",
+      "hops": 1,
+      "recall": 1.0,
+      "all_cited": true,
+      "cited_frac": 1.0,
+      "faithfulness": 1.0,
+      "token_reduction_pct": 38.05,
+      "latency_ms": 1567.36,
+      "model": "claude-haiku-4-5"
+    },
+    {
+      "id": "E3",
+      "hops": 1,
+      "recall": 1.0,
+      "all_cited": true,
+      "cited_frac": 1.0,
+      "faithfulness": 1.0,
+      "token_reduction_pct": 53.91,
+      "latency_ms": 1223.44,
+      "model": "extractive"
+    },
+    {
+      "id": "E4",
+      "hops": 1,
+      "recall": 1.0,
+      "all_cited": true,
+      "cited_frac": 1.0,
+      "faithfulness": 1.0,
+      "token_reduction_pct": 45.09,
+      "latency_ms": 989.11,
+      "model": "claude-haiku-4-5"
+    },
+    {
+      "id": "E5",
+      "hops": 2,
+      "recall": 1.0,
+      "all_cited": true,
+      "cited_frac": 1.0,
+      "faithfulness": 1.0,
+      "token_reduction_pct": 56.69,
+      "latency_ms": 2006.74,
+      "model": "extractive"
+    },
+    {
+      "id": "E6",
+      "hops": 2,
+      "recall": 1.0,
+      "all_cited": true,
+      "cited_frac": 1.0,
+      "faithfulness": 1.0,
+      "token_reduction_pct": 55.51,
+      "latency_ms": 1974.12,
+      "model": "extractive"
+    },
+    {
+      "id": "E7",
+      "hops": 2,
+      "recall": 1.0,
+      "all_cited": true,
+      "cited_frac": 1.0,
+      "faithfulness": 1.0,
+      "token_reduction_pct": 35.04,
+      "latency_ms": 1892.78,
+      "model": "extractive"
+    },
+    {
+      "id": "E8",
+      "hops": 2,
+      "recall": 1.0,
+      "all_cited": true,
+      "cited_frac": 1.0,
+      "faithfulness": 1.0,
+      "token_reduction_pct": 56.07,
+      "latency_ms": 2452.07,
+      "model": "extractive"
+    },
+    {
+      "id": "E9",
+      "hops": 2,
+      "recall": 1.0,
+      "all_cited": true,
+      "cited_frac": 1.0,
+      "faithfulness": 1.0,
+      "token_reduction_pct": 59.93,
+      "latency_ms": 1346.09,
+      "model": "claude-haiku-4-5"
+    },
+    {
+      "id": "E10",
+      "hops": 2,
+      "recall": 1.0,
+      "all_cited": true,
+      "cited_frac": 1.0,
+      "faithfulness": 1.0,
+      "token_reduction_pct": 55.94,
+      "latency_ms": 2431.42,
+      "model": "extractive"
+    },
+    {
+      "id": "E11",
+      "hops": 3,
+      "recall": 1.0,
+      "all_cited": true,
+      "cited_frac": 1.0,
+      "faithfulness": 1.0,
+      "token_reduction_pct": 61.51,
+      "latency_ms": 2170.6,
+      "model": "extractive"
+    },
+    {
+      "id": "E12",
+      "hops": 3,
+      "recall": 1.0,
+      "all_cited": true,
+      "cited_frac": 1.0,
+      "faithfulness": 1.0,
+      "token_reduction_pct": 62.47,
+      "latency_ms": 2010.07,
+      "model": "extractive"
+    }
+  ]
+}

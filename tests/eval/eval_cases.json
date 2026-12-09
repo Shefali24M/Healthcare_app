@@ -1,0 +1,106 @@
+[
+ {
+  "id": "E1",
+  "hops": 1,
+  "q": "Which CYP enzyme does clarithromycin inhibit?",
+  "gold": [
+   "DRUG:clarithromycin|INHIBITS|ENZYME:CYP3A4"
+  ]
+ },
+ {
+  "id": "E2",
+  "hops": 1,
+  "q": "What prior authorization rule applies to Ozempic?",
+  "gold": [
+   "DRUG:semaglutide|REQUIRES_PRIOR_AUTH|RULE:PA-ENDO-07"
+  ]
+ },
+ {
+  "id": "E3",
+  "hops": 1,
+  "q": "Under which renal rule is metformin contraindicated?",
+  "gold": [
+   "DRUG:metformin|CONTRAINDICATED_UNDER|RULE:renal_egfr30"
+  ]
+ },
+ {
+  "id": "E4",
+  "hops": 1,
+  "q": "What is Humira indicated for?",
+  "gold": [
+   "DRUG:adalimumab|INDICATED_FOR|COND:rheumatoid_arthritis"
+  ]
+ },
+ {
+  "id": "E5",
+  "hops": 2,
+  "q": "What happens if a patient on Zocor is prescribed Biaxin?",
+  "gold": [
+   "DRUG:clarithromycin|CONTRAINDICATED_WITH|DRUG:simvastatin",
+   "DRUG:simvastatin|CAUSES_RISK|OUTCOME:rhabdomyolysis"
+  ]
+ },
+ {
+  "id": "E6",
+  "hops": 2,
+  "q": "Why does fluconazole raise bleeding risk with Coumadin?",
+  "gold": [
+   "DRUG:fluconazole|INHIBITS|ENZYME:CYP2C9",
+   "DRUG:warfarin|METABOLIZED_BY|ENZYME:CYP2C9"
+  ]
+ },
+ {
+  "id": "E7",
+  "hops": 2,
+  "q": "What is the enzyme mechanism behind the Prozac and Lopressor interaction?",
+  "gold": [
+   "DRUG:fluoxetine|INHIBITS|ENZYME:CYP2D6",
+   "DRUG:metoprolol|METABOLIZED_BY|ENZYME:CYP2D6"
+  ]
+ },
+ {
+  "id": "E8",
+  "hops": 2,
+  "q": "What step therapy applies to Ozempic prior authorization?",
+  "gold": [
+   "DRUG:semaglutide|REQUIRES_PRIOR_AUTH|RULE:PA-ENDO-07",
+   "RULE:PA-ENDO-07|REQUIRES_STEP_THERAPY|DRUG:metformin"
+  ]
+ },
+ {
+  "id": "E9",
+  "hops": 2,
+  "q": "Which diagnosis does the Eliquis prior authorization rule apply to?",
+  "gold": [
+   "DRUG:apixaban|REQUIRES_PRIOR_AUTH|RULE:PA-CARD-12",
+   "RULE:PA-CARD-12|APPLIES_TO|COND:afib"
+  ]
+ },
+ {
+  "id": "E10",
+  "hops": 2,
+  "q": "Which diagnosis does the Humira prior authorization rule cover?",
+  "gold": [
+   "DRUG:adalimumab|REQUIRES_PRIOR_AUTH|RULE:PA-RHEUM-03",
+   "RULE:PA-RHEUM-03|APPLIES_TO|COND:rheumatoid_arthritis"
+  ]
+ },
+ {
+  "id": "E11",
+  "hops": 3,
+  "q": "For Eliquis in CKD stage 4, what renal dosing rule and prior authorization policy apply?",
+  "gold": [
+   "DRUG:apixaban|REQUIRES_DOSE_ADJUSTMENT|RULE:renal_crcl25",
+   "DRUG:apixaban|REQUIRES_PRIOR_AUTH|RULE:PA-CARD-12"
+  ]
+ },
+ {
+  "id": "E12",
+  "hops": 3,
+  "q": "Which prior authorization step therapy drug for Ozempic is itself contraindicated under a renal rule?",
+  "gold": [
+   "RULE:PA-ENDO-07|REQUIRES_STEP_THERAPY|DRUG:metformin",
+   "DRUG:metformin|CONTRAINDICATED_UNDER|RULE:renal_egfr30"
+  ]
+ }
+]

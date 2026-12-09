@@ -1,0 +1,5 @@
+.venv
+.env
+data/telemetry
+tests/load/results
+__pycache__

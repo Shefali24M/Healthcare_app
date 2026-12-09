@@ -1,0 +1,8 @@
+.env
+.venv/
+__pycache__/
+*.pyc
+data/index/
+data/telemetry/
+.pytest_cache/
+.env.example

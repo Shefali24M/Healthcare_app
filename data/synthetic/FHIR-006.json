@@ -1,0 +1,44 @@
+{
+  "resourceType": "Bundle",
+  "id": "FHIR-006",
+  "note": "SYNTHETIC DOCUMENT FOR SOFTWARE TESTING ONLY. NOT MEDICAL ADVICE.",
+  "entry": [
+    {
+      "resource": {
+        "resourceType": "MedicationKnowledge",
+        "id": "mk-apixaban",
+        "code": {
+          "coding": [
+            {
+              "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
+              "code": "1364430",
+              "display": "Eliquis"
+            }
+          ]
+        },
+        "contraindication": [
+          {
+            "reference": "chronic kidney disease stage 4 requires renal dosing rule RD-25"
+          }
+        ],
+        "text": "Apixaban (Eliquis) is metabolized by CYP3A4. Apixaban requires prior authorization under PA-CARD-12."
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "MedicationKnowledge",
+        "id": "mk-metformin",
+        "code": {
+          "coding": [
+            {
+              "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
+              "code": "6809",
+              "display": "Glucophage"
+            }
+          ]
+        },
+        "text": "Metformin is indicated for type 2 diabetes mellitus. Metformin is contraindicated when eGFR is below 30 (renal rule RD-30)."
+      }
+    }
+  ]
+}
